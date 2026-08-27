@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMF Burger - Carta Street Style Smash Burgers (Chile)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;600;700;800&family=Pacifico&family=Fredoka:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        .font-bungee { font-family: 'Bungee', cursive; }
+        .font-sans { font-family: 'Poppins', sans-serif; }
+        .bg-brand-dark { background-color: #0c0a0a; }
+        .bg-brand-card { background-color: #171413; }
+        .border-brand-orange { border-color: #e05b28; }
+        .text-brand-orange { color: #e05b28; }
+        .text-brand-cream { color: #f7e3c4; }
+        .bg-brand-orange { background-color: #e05b28; }
+        .shadow-orange { box-shadow: 0 0 25px rgba(224, 91, 40, 0.35); }
+        
+        /* Ocultar elementos desmarcados */
+        .item-hidden {
+            display: none !important;
+        }
+
+        /* Ajustes de Impresión sin márgenes blancos */
+        @media print {
+            @page {
+                margin: 0;
+                size: auto;
+            }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print { display: none !important; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            .max-w-4xl {
+                max-width: 100% !important;
+                padding-left: 2rem !important;
+                padding-right: 2rem !important;
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+        }
+    </style>
+</head>
+<body id="mainBody" class="bg-brand-dark text-white font-sans min-h-screen pb-12 transition-colors duration-300">
+
+    <!-- BARRA SUPERIOR DE HERRAMIENTAS Y SELECCIÓN (No imprimible) -->
+    <div class="no-print bg-zinc-900 border-b border-zinc-800 p-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-5xl mx-auto space-y-3">
+            
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 flex-wrap">
+                    
+                    <!-- Opción 1: Selector de Header -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">🖼️ HEADER:</span>
+                        <select id="titleOptionSelect" onchange="changeTitleStyle(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="1" selected>Opción 1: Mascota + Street Style</option>
+                            <option value="2">Opción 2: Logo Cursiva Retro (Solo Letras B/N)</option>
+                            <option value="3">Opción 3: Minimal Street Burger</option>
+                            <option value="4">Opción 4: Retro Script IMF</option>
+                        </select>
+                    </div>
+
+                    <!-- Opción 2: Selector de Salsas -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">🎨 SALSAS:</span>
+                        <select id="sauceColorSelect" onchange="changeSauceColors(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="orange" selected>Opción 1: Naranja Brand</option>
+                            <option value="custom">Opción 2: Colores Temáticos</option>
+                        </select>
+                    </div>
+
+                    <!-- Opción 3: Selector de Precios -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">💵 PRECIOS:</span>
+                        <select id="priceOptionSelect" onchange="changePriceMode(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="show" selected>Opción 1: Ver Precios ($ CLP)</option>
+                            <option value="hide">Opción 2: Ocultar Precios</option>
+                            <option value="editable">Opción 3: Editar Precios en Vivo</option>
+                        </select>
+                    </div>
+
+                    <!-- Opción 4: Selector de Tema (Fondo) -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">🌙 TEMA:</span>
+                        <select id="themeOptionSelect" onchange="changeTheme(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="dark" selected>Opción 1: Dark Street</option>
+                            <option value="light">Opción 2: Light Clean</option>
+                        </select>
+                    </div>
+
+                    <!-- Opción 5: Selector de Color de Subtítulos -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">🏷️ SUBTÍTULOS:</span>
+                        <select id="taglineColorSelect" onchange="changeTaglineColors(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="orange" selected>Opción 1: Naranja Brand (Unificado)</option>
+                            <option value="white">Opción 2: Blanco (Limpio y Legible)</option>
+                            <option value="neon">Opción 3: Colores Temáticos</option>
+                            <option value="gold">Opción 4: Tonos Cálidos / Dorado</option>
+                        </select>
+                    </div>
+
+                    <!-- Opción 6: Selector de Etiquetas Smash Burgers -->
+                    <div class="flex items-center gap-1.5 bg-zinc-800/80 p-1.5 rounded-lg border border-zinc-700">
+                        <span class="text-[11px] font-bold text-brand-orange">🏷️ ETIQUETAS SMASH:</span>
+                        <select id="badgeStyleSelect" onchange="changeBadgeStyle(this.value)" class="bg-zinc-900 text-white text-xs font-semibold rounded px-2 py-1 border border-zinc-700 focus:outline-none focus:border-brand-orange">
+                            <option value="original" selected>Opción 1: Colores Temáticos (Original)</option>
+                            <option value="unified">Opción 2: Unificadas Un Solo Color (Naranja Brand)</option>
+                            <option value="featured_only">Opción 3: Ocultar CRISPY / SWEET / BACON / STREET</option>
+                            <option value="minimal">Opción 4: Minimal Dark (Gris Unificado)</option>
+                            <option value="hidden">Opción 5: Ocultar Todas las Etiquetas</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Cargar Logo -->
+                    <input type="file" id="logoFileInput" accept="image/*" onchange="handleFileUpload(event)" class="hidden">
+                    <button onclick="document.getElementById('logoFileInput').click()" class="bg-brand-orange text-zinc-950 font-bold hover:bg-orange-500 text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        📁 Logo
+                    </button>
+                    <button onclick="promptCustomLogo()" class="bg-zinc-800 text-brand-cream hover:bg-zinc-700 text-xs font-semibold px-2 py-1.5 rounded-lg border border-zinc-700">
+                        🔗 URL Logo
+                    </button>
+                    <button id="resetLogoBtn" onclick="resetCustomLogo()" class="hidden bg-red-950 text-red-300 hover:bg-red-900 text-xs font-semibold px-2 py-1.5 rounded-lg border border-red-800">
+                        ✕ Restaurar
+                    </button>
+                </div>
+
+                <!-- Botones Imprimir y Descargar -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openQRModal()" class="bg-zinc-800 hover:bg-zinc-700 text-brand-cream border border-brand-orange/50 font-bold text-xs px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                        <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                        📱 Generar QR
+                    </button>
+                    <button onclick="downloadAsPNG()" class="bg-zinc-800 hover:bg-zinc-700 text-brand-cream border border-brand-orange/50 font-bold text-xs px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                        <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Descargar PNG
+                    </button>
+                    <button onclick="window.print()" class="bg-brand-orange text-zinc-950 font-bold text-xs px-4 py-2 rounded-lg hover:opacity-90 transition flex items-center gap-1.5 shadow">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Imprimir / Guardar PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel desplegable para Seleccionar Ítems -->
+            <div class="border-t border-zinc-800 pt-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-zinc-300">⚙️ FILTRAR ÍTEMS VISIBLES:</span>
+                    <button onclick="toggleAllItems(true)" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold px-2 py-1 rounded border border-zinc-700">
+                        ✓ Seleccionar Todos
+                    </button>
+                    <button onclick="toggleAllItems(false)" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold px-2 py-1 rounded border border-zinc-700">
+                        ✕ Desmarcar Todos
+                    </button>
+                </div>
+                <div class="text-[11px] text-zinc-400">
+                    💡 Marca o desmarca las casillas <span class="text-brand-orange font-bold">[✓ Incluir]</span> en cada tarjeta para ocultar o mostrar ítems.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA CARTA -->
+    <div class="max-w-4xl mx-auto px-4 pt-6">
+
+        <!-- Header / Branding -->
+        <header class="text-center mb-8 border-b-2 border-brand-orange/30 pb-8">
+            <div id="headerTitleContainer">
+                <!-- Se llena dinámicamente con JS -->
+            </div>
+
+            <!-- Tagline Informativo -->
+            <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 bg-zinc-900 border border-brand-orange/40 rounded-full px-5 py-2 text-xs md:text-sm font-semibold text-white shadow-md">
+                <span>DELIVERY & TAKE AWAY</span>
+                <span class="text-brand-orange">•</span>
+                <span>PAN DE PAPA MARTIN'S ORIGINAL</span>
+                <span class="text-brand-orange">•</span>
+                <span>DOBLE CARNE SMASH 100% VACUNO SELECCIONADO</span>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: SMASH BURGERS -->
+        <section class="mb-10">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-2 bg-brand-orange rounded-full"></div>
+                    <div>
+                        <h2 class="font-bungee text-2xl md:text-3xl text-white tracking-wide">SMASH BURGERS</h2>
+                        <p class="text-xs text-brand-orange uppercase font-bold tracking-wider">Todas incluyen doble carne smash 100% vacuna + doble cheddar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Burger 1 -->
+                <div id="card-burger-1" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-1', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">LA CLÁSICA IMF</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="6990">$6.990</span>
+                            </div>
+                            <span id="tagline-burger-1" class="text-[10px] font-bold text-brand-orange uppercase tracking-wider transition-colors duration-300">Salsa Secreta • Pepinillos</span>
+                        </div>
+                        <span id="badge-burger-1" class="bg-brand-orange text-zinc-950 text-[10px] font-extrabold px-2.5 py-1 rounded-md shadow uppercase tracking-wide shrink-0 mr-14 md:mr-0">
+                            FAVORITA
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash, doble queso cheddar, pepinillos crujientes y salsa especial IMF.</p>
+                </div>
+
+                <!-- Burger 2 -->
+                <div id="card-burger-2" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-2', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">THE BIG IMF</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="7490">$7.490</span>
+                            </div>
+                            <span id="tagline-burger-2" class="text-[10px] font-bold text-yellow-400 uppercase tracking-wider transition-colors duration-300">Estilo Special • Cubos Cebolla</span>
+                        </div>
+                        <span id="badge-burger-2" class="bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase">
+                            MÁS VENDIDA
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash, doble cheddar, lechuga, pepinillos, cebolla en cubos y salsa estilo Big Mac.</p>
+                </div>
+
+                <!-- Burger 3 -->
+                <div id="card-burger-3" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-3', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">CRISPY CRUNCH</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="7490">$7.490</span>
+                            </div>
+                            <span id="tagline-burger-3" class="text-[10px] font-bold text-amber-400 uppercase tracking-wider transition-colors duration-300">Extra Crunch • Salsa BBQ</span>
+                        </div>
+                        <span id="badge-burger-3" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase">
+                            CRISPY ONION
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash, doble cheddar, lluvia de cebolla crispy extra crujiente y salsa BBQ.</p>
+                </div>
+
+                <!-- Burger 4 -->
+                <div id="card-burger-4" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-4', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">OKLAHOMA SMASH</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="7290">$7.290</span>
+                            </div>
+                            <span id="tagline-burger-4" class="text-[10px] font-bold text-red-400 uppercase tracking-wider transition-colors duration-300">Cebolla Fina • Mayo Garlic</span>
+                        </div>
+                        <span id="badge-burger-4" class="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase">
+                            STREET STYLE
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash caramelizada con fina cebolla a la plancha, doble cheddar y mayo-garlic.</p>
+                </div>
+
+                <!-- Burger 5 -->
+                <div id="card-burger-5" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-5', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">TROPICAL BBQ</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="7690">$7.690</span>
+                            </div>
+                            <span id="tagline-burger-5" class="text-[10px] font-bold text-orange-400 uppercase tracking-wider transition-colors duration-300">Piña BBQ • Tocino Ahumado</span>
+                        </div>
+                        <span id="badge-burger-5" class="bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase">
+                            SWEET & SMOKY
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash, doble cheddar, piña bañada en BBQ, tocino ahumado crujiente y salsa BBQ ahumada.</p>
+                </div>
+
+                <!-- Burger 6 -->
+                <div id="card-burger-6" class="menu-item bg-brand-card p-4 rounded-xl border border-brand-orange/40 relative overflow-hidden group hover:border-brand-orange transition shadow-md">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-900/90 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-burger-6', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-2 gap-2 pt-1 md:pt-0">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bungee text-lg text-white leading-tight">BACON LOVER</h3>
+                                <span class="price-tag font-bungee text-brand-orange text-base" data-price="7890">$7.890</span>
+                            </div>
+                            <span id="tagline-burger-6" class="text-[10px] font-bold text-rose-400 uppercase tracking-wider transition-colors duration-300">Extra Tocino Ahumado</span>
+                        </div>
+                        <span id="badge-burger-6" class="bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase">
+                            BACON CRAZE
+                        </span>
+                    </div>
+                    <p class="text-zinc-300 text-sm mt-1">Doble carne smash, doble cheddar, extra tocino ahumado crujiente y mayonesa de la casa.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GRID DE 2 COLUMNAS: ACOMPAÑAMIENTOS Y ADICIONALES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+            
+            <!-- PARA ACOMPAÑAR -->
+            <section class="bg-brand-card p-5 rounded-2xl border border-brand-orange/40">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="h-6 w-2 bg-brand-orange rounded-full"></div>
+                    <h2 class="font-bungee text-2xl text-white">PARA ACOMPAÑAR</h2>
+                </div>
+                
+                <div class="space-y-3">
+                    <div id="card-side-1" class="menu-item bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <label class="no-print absolute top-3 right-3 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                            <input type="checkbox" checked onchange="toggleItemVisibility('card-side-1', this.checked)" class="accent-brand-orange">
+                            Incluir
+                        </label>
+                        <div class="flex justify-between items-center pr-14">
+                            <h3 class="font-bungee text-base text-white">PAPAS FRITAS (250 g)</h3>
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="1990">$1.990</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">Corte delgado ultra crujiente, sazonadas en su punto salado perfecto.</p>
+                    </div>
+
+                    <div id="card-side-2" class="menu-item bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <label class="no-print absolute top-3 right-3 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                            <input type="checkbox" checked onchange="toggleItemVisibility('card-side-2', this.checked)" class="accent-brand-orange">
+                            Incluir
+                        </label>
+                        <div class="flex justify-between items-center pr-14">
+                            <h3 class="font-bungee text-base text-white">MOZZARELLA STICKS (x6)</h3>
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="3990">$3.990</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">6 bastones de mozzarella rebozados, dorados por fuera y derretidos por dentro.</p>
+                    </div>
+
+                    <div id="card-side-3" class="menu-item bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <label class="no-print absolute top-3 right-3 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                            <input type="checkbox" checked onchange="toggleItemVisibility('card-side-3', this.checked)" class="accent-brand-orange">
+                            Incluir
+                        </label>
+                        <div class="flex justify-between items-center pr-14">
+                            <h3 class="font-bungee text-base text-white">EMPANADAS DE QUESO (x6)</h3>
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="3990">$3.990</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">6 unidades crujientes por fuera y generosamente rellenas de queso fundido.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADICIONALES -->
+            <section class="bg-brand-card p-5 rounded-2xl border border-brand-orange/40 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="h-6 w-2 bg-brand-orange rounded-full"></div>
+                        <h2 class="font-bungee text-2xl text-white">ADICIONALES</h2>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div id="card-add-1" class="menu-item flex justify-between items-center bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <span class="font-bungee text-sm text-white">Papas Fritas Extra</span>
+                        <div class="flex items-center gap-2">
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="990">$990</span>
+                            <label class="no-print flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none ml-2">
+                                <input type="checkbox" checked onchange="toggleItemVisibility('card-add-1', this.checked)" class="accent-brand-orange">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="card-add-2" class="menu-item flex justify-between items-center bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <span class="font-bungee text-sm text-white">Tocino Ahumado Extra</span>
+                        <div class="flex items-center gap-2">
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="990">$990</span>
+                            <label class="no-print flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none ml-2">
+                                <input type="checkbox" checked onchange="toggleItemVisibility('card-add-2', this.checked)" class="accent-brand-orange">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="card-add-4" class="menu-item flex justify-between items-center bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <span class="font-bungee text-sm text-white">Pepinillos HEINZ Extra</span>
+                        <div class="flex items-center gap-2">
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="690">$690</span>
+                            <label class="no-print flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none ml-2">
+                                <input type="checkbox" checked onchange="toggleItemVisibility('card-add-4', this.checked)" class="accent-brand-orange">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="card-add-5" class="menu-item flex justify-between items-center bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <span class="font-bungee text-sm text-white">Extra Carne Smash</span>
+                        <div class="flex items-center gap-2">
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="1690">$1.690</span>
+                            <label class="no-print flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none ml-2">
+                                <input type="checkbox" checked onchange="toggleItemVisibility('card-add-5', this.checked)" class="accent-brand-orange">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="card-add-3" class="menu-item flex justify-between items-center bg-zinc-900/80 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                        <span class="font-bungee text-sm text-white">Salsa Extra (Cualquier Dip)</span>
+                        <div class="flex items-center gap-2">
+                            <span class="price-tag font-bungee text-brand-orange text-base" data-price="490">$490</span>
+                            <label class="no-print flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none ml-2">
+                                <input type="checkbox" checked onchange="toggleItemVisibility('card-add-3', this.checked)" class="accent-brand-orange">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SECCIÓN: DIPS & SALSAS -->
+        <section class="mb-10 bg-brand-card p-5 rounded-2xl border border-brand-orange/40">
+            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <div class="h-6 w-2 bg-brand-orange rounded-full"></div>
+                    <div>
+                        <h2 class="font-bungee text-2xl text-white">DIPS & SALSAS</h2>
+                        <span class="text-xs text-brand-orange font-bold uppercase">Cualquiera por $490</span>
+                    </div>
+                </div>
+
+                <div class="no-print flex items-center gap-1 bg-zinc-900 border border-zinc-800 p-1 rounded-lg text-xs">
+                    <button onclick="changeSauceColors('orange')" id="btnSauceOrange" class="px-2.5 py-1 rounded font-bold transition bg-brand-orange text-zinc-950">
+                        Naranja Brand
+                    </button>
+                    <button onclick="changeSauceColors('custom')" id="btnSauceCustom" class="px-2.5 py-1 rounded font-semibold text-zinc-400 hover:text-white transition">
+                        Colores Temáticos
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div id="card-sauce-1" class="menu-item bg-zinc-900/90 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-sauce-1', this.checked)" class="accent-brand-orange">
+                    </label>
+                    <div class="flex justify-between items-center pr-12">
+                        <p id="sauce-secret" class="font-bold text-brand-orange text-sm transition-colors duration-300">SECRET IMF</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1">Receta secreta estilo Big Mac, la estrella.</p>
+                </div>
+                
+                <div id="card-sauce-2" class="menu-item bg-zinc-900/90 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-sauce-2', this.checked)" class="accent-brand-orange">
+                    </label>
+                    <div class="flex justify-between items-center pr-12">
+                        <p id="sauce-bbq" class="font-bold text-brand-orange text-sm transition-colors duration-300">BBQ AHUMADA</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1">Salsa barbacoa dulce con toque ahumado.</p>
+                </div>
+
+                <div id="card-sauce-3" class="menu-item bg-zinc-900/90 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-sauce-3', this.checked)" class="accent-brand-orange">
+                    </label>
+                    <div class="flex justify-between items-center pr-12">
+                        <p id="sauce-mayo-bbq" class="font-bold text-brand-orange text-sm transition-colors duration-300">MAYO-BBQ</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1">Cremosidad con toque ahumado.</p>
+                </div>
+
+                <div id="card-sauce-4" class="menu-item bg-zinc-900/90 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-sauce-4', this.checked)" class="accent-brand-orange">
+                    </label>
+                    <div class="flex justify-between items-center pr-12">
+                        <p id="sauce-mayo-ajo" class="font-bold text-brand-orange text-sm transition-colors duration-300">MAYO-AJO</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1">Mayonesa cremosa con toque de ajo.</p>
+                </div>
+
+                <div id="card-sauce-5" class="menu-item bg-zinc-900/90 p-3 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1 bg-zinc-800 text-zinc-300 text-[10px] px-1.5 py-0.5 rounded border border-zinc-700 cursor-pointer select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-sauce-5', this.checked)" class="accent-brand-orange">
+                    </label>
+                    <div class="flex justify-between items-center pr-12">
+                        <p id="sauce-mayo-mostaza" class="font-bold text-brand-orange text-sm transition-colors duration-300">MAYO-MOSTAZA</p>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1">Mezcla equilibrada, suave y con carácter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: BEBESTIBLES SIN Y CON ALCOHOL -->
+        <section class="mb-10 bg-brand-card p-6 rounded-2xl border border-brand-orange/40">
+            <div class="flex items-center gap-2 mb-6">
+                <div class="h-6 w-2 bg-brand-orange rounded-full"></div>
+                <h2 class="font-bungee text-2xl text-white">BEBESTIBLES</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                
+                <!-- Refrescos -->
+                <div class="space-y-3 bg-zinc-900/80 p-4 rounded-xl border border-brand-orange/40">
+                    <h3 id="drink-sub-1" class="font-bungee text-white text-sm border-b border-zinc-800 pb-2 transition-colors duration-300">REFRESCOS Y AGUAS</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li id="card-drink-1" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Bebidas 350 ml</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="1500">$1.500</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-1', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-2" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Bebidas 1 Litro</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2500">$2.500</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-2', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-3" class="menu-item flex justify-between items-center text-zinc-300">
+                            <div class="flex flex-col">
+                                <span>Agua Benedictino</span>
+                                <span class="text-[10px] text-zinc-500">Con / Sin Gas</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="1200">$1.200</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-3', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-10" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Red Bull</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2500">$2.500</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-10', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-9" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Mojitos S/Alcohol</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="3500">$3.500</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-9', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Jugos & Limonadas -->
+                <div class="space-y-3 bg-zinc-900/80 p-4 rounded-xl border border-brand-orange/40">
+                    <h3 id="drink-sub-2" class="font-bungee text-white text-sm border-b border-zinc-800 pb-2 transition-colors duration-300">JUGOS Y LIMONADAS</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li id="card-drink-4" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Jugo Watt's (Caja)</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="1200">$1.200</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-4', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-5" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Limonada Natural</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2500">$2.500</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-5', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-6" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Jugo Natural Frambuesa</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2800">$2.800</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-6', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-7" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Jugo Natural Arándano</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2800">$2.800</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-7', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-drink-8" class="menu-item flex justify-between items-center text-zinc-300">
+                            <span>Jugo Natural Piña</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="2800">$2.800</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-drink-8', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BEBESTIBLES CON ALCOHOL (MOJITOS DE 1L) -->
+                <div class="space-y-3 bg-zinc-900/80 p-4 rounded-xl border border-brand-orange/40">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                        <h3 id="drink-sub-3" class="font-bungee text-white text-sm transition-colors duration-300">CON ALCOHOL</h3>
+                        <span class="text-[10px] font-bold bg-brand-orange text-zinc-950 px-1.5 py-0.5 rounded">1 LITRO</span>
+                    </div>
+                    <ul class="space-y-2 text-sm">
+                        <li id="card-alc-1" class="menu-item flex justify-between items-center text-zinc-200 font-semibold">
+                            <span>Mojito Tradicional 1L</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="7000">$7.000</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-alc-1', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-alc-2" class="menu-item flex justify-between items-center text-zinc-200 font-semibold">
+                            <span>Mojito Maracuyá 1L</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="8000">$8.000</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-alc-2', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                        <li id="card-alc-3" class="menu-item flex justify-between items-center text-zinc-200 font-semibold">
+                            <span>Mojito Frambuesa 1L</span>
+                            <div class="flex items-center gap-2">
+                                <span class="price-tag font-bungee text-brand-orange text-xs" data-price="8000">$8.000</span>
+                                <label class="no-print flex items-center bg-zinc-800 text-zinc-300 text-[10px] px-1 rounded cursor-pointer border border-zinc-700">
+                                    <input type="checkbox" checked onchange="toggleItemVisibility('card-alc-3', this.checked)" class="accent-brand-orange">
+                                </label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: POSTRES -->
+        <section class="mb-10 bg-brand-card p-6 rounded-2xl border border-brand-orange/40 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="h-6 w-2 bg-brand-orange rounded-full"></div>
+                    <h2 class="font-bungee text-2xl text-white">POSTRES</h2>
+                </div>
+                <span class="text-xs font-bold bg-brand-orange/20 text-brand-orange border border-brand-orange/40 px-2.5 py-1 rounded-md uppercase tracking-wide">El toque dulce</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="card-dessert-1" class="menu-item bg-zinc-900/90 p-4 rounded-xl border border-brand-orange/40 relative group hover:border-brand-orange transition">
+                    <label class="no-print absolute top-2 right-2 z-30 flex items-center gap-1.5 bg-zinc-800 text-zinc-300 text-[11px] px-2 py-0.5 rounded border border-zinc-700 cursor-pointer hover:border-brand-orange select-none">
+                        <input type="checkbox" checked onchange="toggleItemVisibility('card-dessert-1', this.checked)" class="accent-brand-orange">
+                        Incluir
+                    </label>
+                    <div class="flex justify-between items-start mb-1 pr-14">
+                        <div>
+                            <h3 class="font-bungee text-lg text-white">TIRAMISÚ ARTESANAL</h3>
+                            <span class="text-[10px] font-bold text-brand-orange uppercase tracking-wider">Receta de la casa</span>
+                        </div>
+                        <span class="price-tag font-bungee text-brand-orange text-lg" data-price="3500">$3.500</span>
+                    </div>
+                    <p class="text-zinc-300 text-xs mt-1">Capas de bizcocho suave embebido en café expreso, suave crema mascarpone y un toque final de cacao puro en polvo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center border-t border-zinc-800 pt-6">
+            <p class="font-bungee text-lg text-white mb-1">¡PIDE POR TUS APPS FAVORITAS O RETIRA DIRECTO EN LOCAL!</p>
+            <p class="font-bold text-brand-orange text-xl tracking-widest">#IMFBURGER</p>
+        </footer>
+
+    </div>
+
+    <!-- MODAL DE GENERADOR CÓDIGO QR -->
+    <div id="qrModal" class="no-print fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-brand-orange/40 rounded-2xl p-6 max-w-md w-full shadow-2xl relative text-center space-y-4">
+            <button onclick="closeQRModal()" class="absolute top-3 right-3 text-zinc-400 hover:text-white text-xl font-bold p-1">✕</button>
+            
+            <div class="flex items-center justify-center gap-2">
+                <span class="text-xl">📱</span>
+                <h3 class="font-bungee text-xl text-white">GENERADOR CÓDIGO QR</h3>
+            </div>
+
+            <p class="text-xs text-zinc-400">Ingresa la dirección web pública de tu carta o perfil para actualizar y descargar tu código QR listo para imprimir.</p>
+
+            <div>
+                <label class="block text-left text-xs font-bold text-brand-orange mb-1">URL de tu Carta / Web:</label>
+                <input type="url" id="qrUrlInput" oninput="updateQRCode(this.value)" placeholder="https://imfburger.cl" value="https://imfburger.cl" class="w-full bg-zinc-950 text-white text-sm rounded-lg px-3 py-2 border border-zinc-700 focus:outline-none focus:border-brand-orange font-mono">
+            </div>
+
+            <!-- Contenedor de la Tarjeta QR a Imprimir -->
+            <div id="qrPrintCard" class="bg-zinc-950 p-5 rounded-xl border border-zinc-800 flex flex-col items-center justify-center space-y-3">
+                <p class="font-bungee text-sm text-brand-orange tracking-widest uppercase">ESCANEA & PIDE</p>
+                <div id="qrcode" class="bg-white p-3 rounded-lg shadow-inner"></div>
+                <p class="font-bungee text-xs text-white">#IMFBURGER</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+                <button onclick="downloadQRImage()" class="flex-1 bg-brand-orange text-zinc-950 font-bold text-xs py-2.5 rounded-lg hover:bg-orange-500 transition shadow">
+                    📥 Descargar Imagen QR
+                </button>
+                <button onclick="closeQRModal()" class="bg-zinc-800 text-zinc-300 font-bold text-xs px-4 py-2.5 rounded-lg hover:bg-zinc-700 transition border border-zinc-700">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de lógica e interactividad -->
+    <script>
+        let customLogoUrl = null;
+        let qrCodeObj = null;
+
+        function openQRModal() {
+            document.getElementById('qrModal').classList.remove('hidden');
+            if (!qrCodeObj) {
+                const url = document.getElementById('qrUrlInput').value || 'https://imfburger.cl';
+                qrCodeObj = new QRCode(document.getElementById("qrcode"), {
+                    text: url,
+                    width: 160,
+                    height: 160,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+            }
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+
+        function updateQRCode(val) {
+            if (qrCodeObj && val.trim() !== '') {
+                qrCodeObj.clear();
+                qrCodeObj.makeCode(val.trim());
+            }
+        }
+
+        function downloadQRImage() {
+            const card = document.getElementById('qrPrintCard');
+            if (!card) return;
+
+            html2canvas(card, {
+                backgroundColor: '#09090b',
+                scale: 3,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'IMF_Burger_Codigo_QR.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }).catch(err => {
+                console.error("Error al generar imagen del QR:", err);
+            });
+        }
+
+        // Estilos e información original de las etiquetas (badges) de Smash Burgers
+        const originalBadges = {
+            'badge-burger-1': { text: 'FAVORITA', class: 'bg-brand-orange text-zinc-950 font-extrabold shadow' },
+            'badge-burger-2': { text: 'MÁS VENDIDA', class: 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-bold' },
+            'badge-burger-3': { text: 'CRISPY ONION', class: 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold' },
+            'badge-burger-4': { text: 'STREET STYLE', class: 'bg-red-500/20 text-red-400 border border-red-500/40 font-bold' },
+            'badge-burger-5': { text: 'SWEET & SMOKY', class: 'bg-orange-500/20 text-orange-300 border border-orange-500/40 font-bold' },
+            'badge-burger-6': { text: 'BACON CRAZE', class: 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold' }
+        };
+
+        function changeBadgeStyle(mode) {
+            const baseClass = "text-[10px] px-2.5 py-1 rounded-md shrink-0 mr-14 md:mr-0 uppercase ";
+            for (let i = 1; i <= 6; i++) {
+                const el = document.getElementById(`badge-burger-${i}`);
+                if (!el) continue;
+
+                if (mode === 'original') {
+                    el.style.display = 'inline-block';
+                    el.innerText = originalBadges[`badge-burger-${i}`].text;
+                    el.className = baseClass + originalBadges[`badge-burger-${i}`].class;
+                } else if (mode === 'unified') {
+                    el.style.display = 'inline-block';
+                    el.innerText = originalBadges[`badge-burger-${i}`].text;
+                    el.className = baseClass + "bg-brand-orange/20 text-brand-orange border border-brand-orange/40 font-bold";
+                } else if (mode === 'featured_only') {
+                    if (i === 1 || i === 2) {
+                        el.style.display = 'inline-block';
+                        el.innerText = originalBadges[`badge-burger-${i}`].text;
+                        el.className = baseClass + originalBadges[`badge-burger-${i}`].class;
+                    } else {
+                        el.style.display = 'none';
+                    }
+                } else if (mode === 'minimal') {
+                    el.style.display = 'inline-block';
+                    el.innerText = originalBadges[`badge-burger-${i}`].text;
+                    el.className = baseClass + "bg-zinc-800 text-zinc-300 border border-zinc-700 font-semibold";
+                } else if (mode === 'hidden') {
+                    el.style.display = 'none';
+                }
+            }
+            const select = document.getElementById('badgeStyleSelect');
+            if (select) select.value = mode;
+        }
+
+        // Paletas para los subtítulos e ingredientes de las hamburguesas
+        const taglineColorPalettes = {
+            orange: {
+                'tagline-burger-1': '#e05b28', // Naranja Brand
+                'tagline-burger-2': '#e05b28',
+                'tagline-burger-3': '#e05b28',
+                'tagline-burger-4': '#e05b28',
+                'tagline-burger-5': '#e05b28',
+                'tagline-burger-6': '#e05b28',
+                'drink-sub-1': '#ffffff',
+                'drink-sub-2': '#ffffff',
+                'drink-sub-3': '#ffffff'
+            },
+            white: {
+                'tagline-burger-1': '#ffffff', // Blanco
+                'tagline-burger-2': '#ffffff',
+                'tagline-burger-3': '#ffffff',
+                'tagline-burger-4': '#ffffff',
+                'tagline-burger-5': '#ffffff',
+                'tagline-burger-6': '#ffffff',
+                'drink-sub-1': '#ffffff',
+                'drink-sub-2': '#ffffff',
+                'drink-sub-3': '#ffffff'
+            },
+            cream: {
+                'tagline-burger-1': '#ffffff', // Blanco
+                'tagline-burger-2': '#ffffff',
+                'tagline-burger-3': '#ffffff',
+                'tagline-burger-4': '#ffffff',
+                'tagline-burger-5': '#ffffff',
+                'tagline-burger-6': '#ffffff',
+                'drink-sub-1': '#ffffff',
+                'drink-sub-2': '#ffffff',
+                'drink-sub-3': '#ffffff'
+            },
+            neon: {
+                'tagline-burger-1': '#e05b28', // Naranja Secreto
+                'tagline-burger-2': '#facc15', // Amarillo Big Mac
+                'tagline-burger-3': '#fbbf24', // Ámbar Crispy
+                'tagline-burger-4': '#f87171', // Rojo Oklahoma
+                'tagline-burger-5': '#fb923c', // Naranja Piña BBQ
+                'tagline-burger-6': '#fb7185',  // Rosado Bacon
+                'drink-sub-1': '#38bdf8',
+                'drink-sub-2': '#facc15',
+                'drink-sub-3': '#f43f5e'
+            },
+            gold: {
+                'tagline-burger-1': '#f59e0b', // Ámbar cálido
+                'tagline-burger-2': '#eab308', // Dorado
+                'tagline-burger-3': '#d97706', // Cobre / Bronce
+                'tagline-burger-4': '#ca8a04', // Mostaza oro
+                'tagline-burger-5': '#b45309', // Terracota cálido
+                'tagline-burger-6': '#a16207',  // Bronce oscuro
+                'drink-sub-1': '#f59e0b',
+                'drink-sub-2': '#eab308',
+                'drink-sub-3': '#d97706'
+            }
+        };
+
+        function changeTaglineColors(mode) {
+            const palette = taglineColorPalettes[mode] || taglineColorPalettes.orange;
+            for (const [id, color] of Object.entries(palette)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.color = color;
+                }
+            }
+            const select = document.getElementById('taglineColorSelect');
+            if (select) select.value = mode;
+        }
+
+        // Función para cambiar de Tema (Dark vs Light)
+        function changeTheme(theme) {
+            const body = document.getElementById('mainBody');
+            if (theme === 'light') {
+                body.classList.remove('bg-brand-dark', 'text-white');
+                body.classList.add('bg-zinc-100', 'text-zinc-900');
+            } else {
+                body.classList.remove('bg-zinc-100', 'text-zinc-900');
+                body.classList.add('bg-brand-dark', 'text-white');
+            }
+        }
+
+        // Función para cambiar el Modo de Precios (Opción 1: Mostrar, Opción 2: Ocultar, Opción 3: Editable)
+        function changePriceMode(mode) {
+            const priceTags = document.querySelectorAll('.price-tag');
+            priceTags.forEach(tag => {
+                if (mode === 'hide') {
+                    tag.style.display = 'none';
+                } else if (mode === 'editable') {
+                    tag.style.display = 'inline-block';
+                    tag.contentEditable = "true";
+                    tag.classList.add('bg-zinc-800', 'px-1.5', 'rounded', 'border', 'border-brand-orange/60');
+                } else {
+                    tag.style.display = 'inline-block';
+                    tag.contentEditable = "false";
+                    tag.classList.remove('bg-zinc-800', 'px-1.5', 'rounded', 'border', 'border-brand-orange/60');
+                }
+            });
+        }
+
+        // Función para ocultar o mostrar ítems individualmente
+        function toggleItemVisibility(id, isVisible) {
+            const el = document.getElementById(id);
+            if (el) {
+                if (isVisible) {
+                    el.classList.remove('item-hidden');
+                } else {
+                    el.classList.add('item-hidden');
+                }
+            }
+        }
+
+        // Función para activar / desactivar todos los ítems simultáneamente
+        function toggleAllItems(visible) {
+            const allItems = document.querySelectorAll('.menu-item');
+            allItems.forEach(item => {
+                if (visible) {
+                    item.classList.remove('item-hidden');
+                } else {
+                    item.classList.add('item-hidden');
+                }
+            });
+
+            // Actualizar todos los checkboxes
+            const checkboxes = document.querySelectorAll('.menu-item input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = visible;
+            });
+        }
+
+        // Paleta de Colores de Salsas
+        const sauceColorPalettes = {
+            orange: {
+                'sauce-secret': '#e05b28',       // Naranja Brand
+                'sauce-bbq': '#e05b28',          // Naranja Brand
+                'sauce-mayo-bbq': '#e05b28',     // Naranja Brand
+                'sauce-mayo-ajo': '#e05b28',     // Naranja Brand
+                'sauce-mayo-mostaza': '#e05b28'  // Naranja Brand
+            },
+            custom: {
+                'sauce-secret': '#e05b28',       // Naranja Secreto Brand
+                'sauce-bbq': '#d93829',          // Rojo BBQ Ahumado
+                'sauce-mayo-bbq': '#e57c35',     // Terracota / Mayo-BBQ Ahumada
+                'sauce-mayo-ajo': '#f2e29d',     // Crema Ajo suave
+                'sauce-mayo-mostaza': '#f1c40f'  // Amarillo Mostaza vibrante
+            }
+        };
+
+        function changeSauceColors(mode) {
+            const palette = sauceColorPalettes[mode] || sauceColorPalettes.orange;
+            for (const [id, color] of Object.entries(palette)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.color = color;
+                }
+            }
+            
+            // Sincronizar select en barra superior
+            const select = document.getElementById('sauceColorSelect');
+            if (select) select.value = mode;
+
+            // Sincronizar botones de la sección Dips & Salsas
+            const btnOrange = document.getElementById('btnSauceOrange');
+            const btnCustom = document.getElementById('btnSauceCustom');
+            if (btnOrange && btnCustom) {
+                if (mode === 'orange') {
+                    btnOrange.className = "px-2.5 py-1 rounded font-bold transition bg-brand-orange text-zinc-950 shadow";
+                    btnCustom.className = "px-2.5 py-1 rounded font-semibold text-zinc-400 hover:text-white transition";
+                } else {
+                    btnCustom.className = "px-2.5 py-1 rounded font-bold transition bg-brand-orange text-zinc-950 shadow";
+                    btnOrange.className = "px-2.5 py-1 rounded font-semibold text-zinc-400 hover:text-white transition";
+                }
+            }
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    customLogoUrl = e.target.result;
+                    document.getElementById('resetLogoBtn').classList.remove('hidden');
+                    renderHeader(document.getElementById('titleOptionSelect').value);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function promptCustomLogo() {
+            let url = prompt("Pega el enlace directo de la imagen de tu logo:");
+            if (url) {
+                url = url.trim();
+                if (url.includes('drive.google.com') && url.includes('/view')) {
+                    const match = url.match(/\/d\/([^\/]+)/);
+                    if (match && match[1]) {
+                        url = `https://drive.google.com/uc?export=view&id=${match[1]}`;
+                    }
+                }
+                customLogoUrl = url;
+                document.getElementById('resetLogoBtn').classList.remove('hidden');
+                renderHeader(document.getElementById('titleOptionSelect').value);
+            }
+        }
+
+        function resetCustomLogo() {
+            customLogoUrl = null;
+            document.getElementById('resetLogoBtn').classList.add('hidden');
+            document.getElementById('logoFileInput').value = '';
+            renderHeader(document.getElementById('titleOptionSelect').value);
+        }
+
+        function handleLogoError() {
+            alert("No se pudo cargar la imagen desde ese enlace. Por favor utiliza el botón '📁 Cargar Logo' para subir el archivo directamente desde tu equipo.");
+            resetCustomLogo();
+        }
+
+        function renderHeader(option) {
+            const container = document.getElementById('headerTitleContainer');
+            
+            if (customLogoUrl) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <h1 class="font-bungee text-3xl md:text-5xl text-brand-orange tracking-widest uppercase translate-y-3 -mb-5 drop-shadow-md z-20">
+                            IMF STREET STYLE
+                        </h1>
+                        <img src="${customLogoUrl}" alt="Logo IMF Burger" onError="handleLogoError()" class="h-44 md:h-56 object-contain -my-1 drop-shadow-xl z-10" id="customLogoImg"/>
+                        <h2 class="font-bungee text-2xl md:text-4xl text-white tracking-wider uppercase -mt-2 z-20">
+                            IMF SMASH BURGER
+                        </h2>
+                    </div>
+                `;
+                return;
+            }
+
+            if (option === '1') {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <!-- TÍTULO SUPERIOR -->
+                        <h1 class="font-bungee text-3xl md:text-5xl text-brand-orange tracking-widest uppercase translate-y-4 -mb-8 drop-shadow-md z-20">
+                            STREET STYLE
+                        </h1>
+                        
+                        <!-- VECTOR EXACTO DE LA MASCOTA IMF BURGER -->
+                        <div class="my-0 p-0 inline-block">
+                            <svg class="w-48 h-56 md:w-56 md:h-64" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="120" cy="268" rx="60" ry="8" fill="#000000" opacity="0.5"/>
+
+                                <!-- Brazo derecho lev. -->
+                                <path d="M 68 120 C 45 110 32 85 38 65" stroke="#171413" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <g transform="translate(24, 38)">
+                                    <circle cx="16" cy="22" r="11" fill="#F7E3C4" stroke="#171413" stroke-width="3"/>
+                                    <rect x="12" y="0" width="8" height="18" rx="4" fill="#F7E3C4" stroke="#171413" stroke-width="3"/>
+                                    <rect x="4" y="18" width="7" height="11" rx="3" fill="#F7E3C4" stroke="#171413" stroke-width="2"/>
+                                    <rect x="20" y="18" width="7" height="11" rx="3" fill="#F7E3C4" stroke="#171413" stroke-width="2"/>
+                                </g>
+
+                                <!-- Brazo izq. -->
+                                <path d="M 172 120 C 192 125 202 140 196 158" stroke="#171413" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <circle cx="196" cy="160" r="11" fill="#F7E3C4" stroke="#171413" stroke-width="3"/>
+
+                                <!-- Pan sup. -->
+                                <path d="M 58 102 C 58 52 90 38 120 38 C 150 38 182 52 182 102 Z" fill="#F7E3C4" stroke="#171413" stroke-width="6"/>
+                                <path d="M 64 96 C 64 58 92 44 120 44 C 148 44 176 58 176 96 Z" fill="#E05B28" opacity="0.2"/>
+                                
+                                <ellipse cx="92" cy="58" rx="3.5" ry="6" transform="rotate(-20 92 58)" fill="#171413"/>
+                                <ellipse cx="120" cy="48" rx="3.5" ry="6" fill="#171413"/>
+                                <ellipse cx="148" cy="58" rx="3.5" ry="6" transform="rotate(20 148 58)" fill="#171413"/>
+
+                                <text x="120" y="32" text-anchor="middle" fill="#F7E3C4" stroke="#171413" stroke-width="3" font-family="'Bungee', cursive" font-size="28" font-weight="900" letter-spacing="1">Imf</text>
+
+                                <!-- Lentes -->
+                                <g>
+                                    <path d="M 70 72 H 112 V 94 C 112 101 101 107 91 107 C 81 107 70 101 70 94 Z" fill="#171413" stroke="#E05B28" stroke-width="3"/>
+                                    <path d="M 128 72 H 170 V 94 C 170 101 159 107 149 107 C 139 107 128 101 128 94 Z" fill="#171413" stroke="#E05B28" stroke-width="3"/>
+                                    <rect x="112" y="78" width="16" height="6" rx="2" fill="#171413"/>
+                                    <path d="M 75 77 L 95 95" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                                    <path d="M 133 77 L 153 95" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                                </g>
+
+                                <!-- Sonrisa -->
+                                <path d="M 88 112 Q 120 132 152 112 Z" fill="#171413"/>
+                                <path d="M 92 113 Q 120 126 148 113 Z" fill="#FFFFFF"/>
+                                <path d="M 106 122 C 110 130 130 130 134 122 Z" fill="#E05B28"/>
+
+                                <!-- Queso -->
+                                <path d="M 52 112 H 188 L 176 132 L 160 118 L 140 138 L 124 118 L 104 134 L 88 115 L 68 130 Z" fill="#F7E3C4" stroke="#171413" stroke-width="4"/>
+
+                                <!-- Carne -->
+                                <rect x="44" y="128" width="152" height="20" rx="9" fill="#662715" stroke="#171413" stroke-width="5"/>
+
+                                <!-- Pan inf. -->
+                                <path d="M 54 146 C 54 168 86 174 120 174 C 154 174 186 168 186 146 Z" fill="#F7E3C4" stroke="#171413" stroke-width="5"/>
+
+                                <!-- Piernas -->
+                                <path d="M 94 172 V 212" stroke="#171413" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M 146 172 V 212" stroke="#171413" stroke-width="6" stroke-linecap="round"/>
+
+                                <!-- Zapatillas -->
+                                <g transform="translate(68, 206)">
+                                    <ellipse cx="22" cy="14" rx="20" ry="10" fill="#E05B28" stroke="#171413" stroke-width="3"/>
+                                    <rect x="2" y="18" width="40" height="7" rx="3.5" fill="#FFFFFF" stroke="#171413" stroke-width="2"/>
+                                    <circle cx="12" cy="11" r="3.5" fill="#FFFFFF" stroke="#171413" stroke-width="1"/>
+                                </g>
+                                <g transform="translate(130, 206)">
+                                    <ellipse cx="22" cy="14" rx="20" ry="10" fill="#E05B28" stroke="#171413" stroke-width="3"/>
+                                    <rect x="2" y="18" width="40" height="7" rx="3.5" fill="#FFFFFF" stroke="#171413" stroke-width="2"/>
+                                    <circle cx="12" cy="11" r="3.5" fill="#FFFFFF" stroke="#171413" stroke-width="1"/>
+                                </g>
+
+                                <text x="120" y="262" text-anchor="middle" fill="#F7E3C4" stroke="#171413" stroke-width="3" font-family="'Bungee', cursive" font-size="28" font-weight="900" letter-spacing="1">Burger</text>
+                            </svg>
+                        </div>
+
+                        <!-- TÍTULO INFERIOR CON IMF DESTACADO -->
+                        <h2 class="font-bungee text-2xl md:text-4xl text-white tracking-wider uppercase -mt-3 z-10">
+                            IMF SMASH BURGER
+                        </h2>
+                    </div>
+                `;
+            } else if (option === '2') {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center my-2">
+                        <!-- LOGO TIPOGRÁFICO EN VECTOR SVG (REPLICANDO "LOGO B/N") -->
+                        <div class="relative py-2 px-2 flex justify-center items-center">
+                            <svg class="w-80 md:w-[420px] h-auto filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" viewBox="0 0 450 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g text-anchor="middle" font-family="'Pacifico', 'Fredoka', cursive">
+                                    <!-- CAPA BORDE EXTERIOR NEGRO GRUESO -->
+                                    <text x="175" y="80" font-size="82" fill="#0c0a0a" stroke="#0c0a0a" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Imf</text>
+                                    <text x="245" y="165" font-size="92" fill="#0c0a0a" stroke="#0c0a0a" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">Burger</text>
+                                    
+                                    <!-- CAPA RELLENO BLANCO -->
+                                    <text x="175" y="80" font-size="82" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">Imf</text>
+                                    <text x="245" y="165" font-size="92" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">Burger</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2">
+                            <span class="font-bungee text-xs md:text-sm text-brand-orange tracking-widest uppercase">STREET STYLE SMASH BURGERS</span>
+                        </div>
+                    </div>
+                `;
+            } else if (option === '3') {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <h1 class="font-bungee text-3xl md:text-5xl text-white mb-0">STREET STYLE BURGER</h1>
+                        <span class="font-bungee text-2xl text-brand-orange mt-0">IMF • SMASH BURGER</span>
+                    </div>
+                `;
+            } else if (option === '4') {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <span class="font-bungee text-lg text-brand-orange tracking-widest mb-0">STREET STYLE</span>
+                        <h1 class="font-bungee text-4xl md:text-6xl text-white my-0">IMF BURGER</h1>
+                        <span class="font-bungee text-xl text-zinc-400 tracking-wider mt-0">SMASH BURGERS</span>
+                    </div>
+                `;
+            }
+        }
+
+        function changeTitleStyle(val) {
+            renderHeader(val);
+        }
+
+        // Función para descargar la carta como Imagen PNG con todos los colores y estilos aplicados
+        function downloadAsPNG() {
+            const container = document.querySelector('.max-w-4xl');
+            if (!container) return;
+
+            // Ocultar elementos no imprimibles temporalmente por seguridad
+            const noPrintElements = document.querySelectorAll('.no-print');
+            noPrintElements.forEach(el => el.style.visibility = 'hidden');
+
+            html2canvas(container, {
+                backgroundColor: document.getElementById('mainBody').classList.contains('bg-zinc-100') ? '#f4f4f5' : '#0c0a0a',
+                scale: 2, // Alta resolución
+                useCORS: true,
+                logging: false
+            }).then(canvas => {
+                noPrintElements.forEach(el => el.style.visibility = '');
+                const link = document.createElement('a');
+                link.download = 'IMF_Burger_Carta.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }).catch(err => {
+                noPrintElements.forEach(el => el.style.visibility = '');
+                console.error("Error al generar la imagen:", err);
+            });
+        }
+
+        // Render inicial
+        renderHeader('1');
+        changeSauceColors('orange');
+        changePriceMode('show');
+        changeTaglineColors('orange');
+        changeBadgeStyle('original');
+    </script>
+</body>
+</html>
